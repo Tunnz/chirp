@@ -32,9 +32,11 @@ function listen(k){
   for(let i=0;i<n*up;i++){const p=i/up,j=Math.floor(p),e=Math.min(1,i/900,(n*up-i)/900);o[i]=(x[a+j]+(x[a+j+1]-x[a+j])*(p-j))/m*.8*e}
   const s=ear.createBufferSource();s.buffer=b;s.playbackRate.value=1.6;s.connect(ear.destination);s.start();
 }
+/* lined up on the wave itself, not on the rumble underneath: Livingston felt it about 7 ms earlier */
+const sameWave=k=>k.s.sh>5&&k.s.sh<9.5&&10**k.s.lo>=20;
 chapter({
   id:'dig',part:2,name:'Dig it out',ground:'#f6f1e4',artInk:'#f6f1e4',ask:'Can you find the first wave in the real data?',
-  lead:'This is LIGO’s own recording from 14 September 2015, not a simulation. There is a black hole crash in the middle of it. Cut away what is not a wave until you see it.',
+  lead:'This is LIGO’s own recording from 14 September 2015, not a simulation. There’s a black hole crash in the middle of it. Cut away what isn’t a wave until you see it.',
   alt:'The real LIGO recording around the moment of the crash',stripAlt:'Loudness of the recording at each pitch, before and after your cuts',
   picks:[['H','Hanford'],['L','Livingston'],['both','Lay them on top']],
   buttons:[['Listen to it',listen]],
@@ -64,19 +66,19 @@ chapter({
     plot(k.ch,{x0:.9,x1:2.69,y0:-20.8,y1:-16.3,curves:[{f:x=>at(x),c:col.rule,w:2},{f:x=>at(x,1),w:2.4}],xs:[[1,'10 Hz'],[1.544,'35 Hz'],[1.778,'60 Hz, mains'],[2.255,'180 Hz'],[2.52,'331 Hz, test tone']],ys:[]});
   },
   say(k){
-    if(k.pick==='both')return k.m.same>.7?'Two detectors 3,000 km apart wrote down the same thing. Nothing on Earth does that. This is what convinced everyone.':'The arms of the two detectors point different ways, so one sees the wave upside down. Livingston felt it first. Slide it until the two lines agree.';
+    if(k.pick==='both')return k.m.same>.7&&!sameWave(k)?'They match, but only because the slow rumbles happen to line up. That isn’t the wave. Clean the recordings first: cut below 35 Hz or so, and take out the hums.':k.m.same>.7?'Two detectors 3,000 km apart wrote down the same thing. Nothing on Earth does that. This is what convinced everyone.':'The arms of the two detectors point different ways, so one sees the wave upside down. Livingston felt it first. Slide it until the two lines agree.';
     const s=k.m.score;return s>.9?'There it is. Two black holes, about 1.4 billion light-years away, going round faster and faster and then stopping. Now try the other detector.':10**k.s.lo<18?'Almost all of this is slow rumbling from the ground, hundreds of times bigger than the wave. Cut the low notes first.':k.s.hum<.6?'Closer. The sharp spikes in the chart are hums: mains power, test tones, wires that ring. Take those out.':'Nearly. The wave lives between about 35 and 250 Hz. Trim both ends.';
   },
   goals:[
     ['Dig the crash out of Hanford’s recording',k=>k.pick==='H'&&k.m.score>.9],
     ['Do the same for Livingston',k=>k.pick==='L'&&k.m.score>.9],
-    ['Slide the two on top of each other until they agree',k=>k.pick==='both'&&k.m.same>.72]
+    ['Slide the two on top of each other until they agree',k=>k.pick==='both'&&k.m.same>.72&&sameWave(k)]
   ],
   how:[
-    ['1 part in 600','That is how small the wave is next to the raw line. But the noise and the wave sit at different pitches, so you can split them, the way you can hear a flute through the rumble of a train.'],
+    ['1 part in 600','That’s how small the wave is next to the raw line. But the noise and the wave sit at different pitches, so you can split them, the way you can hear a flute through the rumble of a train.'],
     ['Where the hums come from','60 Hz is the American mains, with echoes at 120 and 180. Near 35 and 331 Hz engineers shake the mirrors on purpose, to check the scale. Some of the others, near 300 Hz, are wires ringing like guitar strings.'],
     ['How LIGO really does it','They slide 250,000 or so predicted waves along the data and look for the one that fits. That finds signals you would never see by eye. You did it with a filter, which is how the picture on the front pages in 2016 was made.'],
-    ['About the data','Four seconds from the Gravitational Wave Open Science Center, thinned to 1,024 samples a second. It is free, and the whole archive is there if you want to hunt for more. The sound is sped up 1.6 times so small speakers can play it.']
+    ['About the data','Four seconds from the Gravitational Wave Open Science Center, thinned to 1,024 samples a second. It’s free, and the whole archive is there if you want to hunt for more. The sound is sped up 1.6 times so small speakers can play it.']
   ],
   art(g,w,h){const d=best('H'),a=CRASH-Math.round(.14*SR),n=Math.round(.18*SR);g.strokeStyle='#f6f1e4';g.lineWidth=Math.max(2.5,h*.018);g.lineJoin='round';g.beginPath();for(let i=0;i<n;i++)g.lineTo(i/(n-1)*w,h*.64-d[a+i]/1.1e-21*h*.24);g.stroke()}
 });
@@ -94,7 +96,7 @@ function patch(net,obs,s){                                   // square degrees h
 }
 chapter({
   id:'where',part:2,name:'Where',ground:'#7ea6ff',ask:'How do they know where it came from?',
-  lead:'A detector hears the whole sky at once and cannot point. But a wave takes time to cross the Earth. Compare who felt it first, by thousandths of a second, and you can work out the direction.',
+  lead:'A detector hears the whole sky at once and can’t point. But a wave takes time to cross the Earth. Compare who felt it first, by thousandths of a second, and you can work out the direction.',
   alt:'A map with the detectors, and the area of sky the wave could have come from in red',stripAlt:'When the wave reached each detector',
   picks:[['HL','Two LIGOs'],['HLV','Add Virgo'],['HLVK','Add KAGRA'],['all','Add India']],
   sliders:{
@@ -126,9 +128,9 @@ chapter({
     ['Shrink the search area below 28 square degrees, as in 2017',k=>k.m.key===[k.pick,k.s.lo,k.s.la,k.s.s].join()&&k.m.A<28]
   ],
   how:[
-    ['10 ms','The two LIGOs are 3,002 km apart, and waves travel at the speed of light, so the delay is never longer than that. A signal that takes longer to cross is not a gravitational wave.'],
+    ['10 ms','The two LIGOs are 3,002 km apart, and waves travel at the speed of light, so the delay is never longer than that. A signal that takes longer to cross isn’t a gravitational wave.'],
     ['Why KAGRA and India matter','More detectors far from the others means sharper corners, and someone is always awake. LIGO’s two detectors were both listening only 53% of the time early in the fourth run. A third LIGO is planned at Hingoli in India for around 2030.'],
-    ['What is left out','Only timing is used here. Real searches also compare how loud and how twisted the wave was in each place, which shrinks the patch further. The map shows the sky straight above each point on Earth at that moment.']
+    ['What’s left out','Only timing is used here. Real searches also compare how loud and how twisted the wave was in each place, which shrinks the patch further. The map shows the sky straight above each point on Earth at that moment.']
   ],
   art(g,w,h){const rows=22,gap=h*.74/rows,n=vec(-8,-60),o=NETS.HLV.slice(0,2).map(q=>lateBy(q,n));for(let r=0;r<rows;r++){const y=h*.26+(r+.5)*gap,la=82-(r+.5)/rows*150;for(const hot of[0,1]){g.fillStyle=hot?RED:INK;g.beginPath();const q=[];for(let x=0;x<=w;x+=3){const lo=-170+x/w*340;q.push([x,hot?(p=>p>.04?gap*(.2+.75*p):0)(fits(['H','L'],o,.7,vec(la,lo))):land(la,lo)?gap*.62:gap*.12])}q.forEach(([x,t])=>g.lineTo(x,y-t/2));for(let i=q.length;i--;)g.lineTo(q[i][0],y+q[i][1]/2);g.fill()}}}
 });
@@ -169,16 +171,16 @@ chapter({
     if(show)box(pad+W+gapx,c[4]||null,m.i+20,small?'the other one':'the other one, at the same moment');else{const x=pad+W+gapx;g.strokeStyle=INK;g.lineWidth=4;g.setLineDash([10,8]);g.strokeRect(x,y,W,H);g.setLineDash([]);word(g,'?',x+W/2,y+H/2,{align:'center',size:H*.45,face:LOUD,weight:400})}
     word(g,m.said?c[0]+', '+c[2]:'lasts '+c[2],pad,h-(small?26:24),{size:small?14:19});
   },
-  say:k=>k.m.i>=CASES.length?'The trick is always the same: a real wave shows up in both detectors, less than 10 thousandths of a second apart. A raven can only be in one place.':k.m.said||(k.m.peek?'Is the same shape there too?':'Look for a shape that sweeps up in pitch and then stops. If you are not sure, check the other detector.'),
+  say:k=>k.m.i>=CASES.length?'The trick is always the same: a real wave shows up in both detectors, less than 10 thousandths of a second apart. A raven can only be in one place.':k.m.said||(k.m.peek?'Is the same shape there too?':'Look for a shape that sweeps up in pitch and then stops. If you aren’t sure, check the other detector.'),
   goals:[
     ['Get all nine right in one go',k=>k.m.i>=CASES.length&&k.m.ok===CASES.length],
     ['Get five right without checking the other detector',k=>k.m.solo>=5],
     ['Meet the ravens',k=>k.m.raven]
   ],
   how:[
-    ['Two are better than one','Noise is everywhere, but the same noise at the same instant 3,000 km away is not. That is why LIGO was built as two detectors from the start, and why one alone rarely gets believed.'],
-    ['Listening to everything else','Thousands of extra sensors watch the ground, the wind, the mains, the sound in the room and radio waves. If a microphone hears it too, it is not a black hole. Volunteers also sort real pictures like these on a site called Gravity Spy.'],
-    ['About the pictures','They are drawn to look like the real ones, but they are drawings. The stories are true.']
+    ['Two are better than one','Noise is everywhere, but the same noise at the same instant 3,000 km away isn’t. That’s why LIGO was built as two detectors from the start, and why one alone rarely gets believed.'],
+    ['Listening to everything else','Thousands of extra sensors watch the ground, the wind, the mains, the sound in the room and radio waves. If a microphone hears it too, it isn’t a black hole. Volunteers also sort real pictures like these on a site called Gravity Spy.'],
+    ['About the pictures','They’re drawn to look like the real ones, but they’re drawings. The stories are true.']
   ],
   art(g,w,h){grain(g,0,h*.3,w,h*.7,(t,f)=>chirpUp(t,f,.8,.06,.11,.07),3)}
 });
@@ -194,7 +196,7 @@ chapter({
   alt:'The glowing cloud after two neutron stars crash',stripAlt:'What could be seen at each moment',
   picks:[['after','After the crash'],['size','Measure the universe']],
   sliders:{
-    u:{label:'Time since the crash',min:-.5,max:7.5,step:.005,val:-.5,fmt:v=>time(10**v),on:['after']},
+    u:{label:'Time since the crash',min:-.5,max:7.5,step:.005,val:-.5,fmt:v=>v<-.1?'seconds before':v<.05?'the crash':time(10**v),on:['after']},
     d:{label:'Distance, from its loudness',min:15,max:80,step:.1,val:65,fmt:v=>big(v*3.2616,3)+' million ly',on:['size']},
     s:{label:'Speed, from its colour',min:1000,max:6000,step:1,val:4500,fmt:v=>big(v,3)+' km/s',on:['size']}
   },
@@ -205,7 +207,7 @@ chapter({
     if(k.pick==='after'){
       const cx=w*(small?.5:.5),cy=h*(small?.47:.42),R=h*(.035+(small?.2:.27)*clamp((u-2)/4.4,0,1)),wv=clamp(1-(u+.5)/2.5,0,1);
       engrave(g,w,h,{gap:h/36,weight:1.6,holes:[{x:cx,y:cy,r:R*.6}],push:.6,wave:wv>.01?(x,y)=>wv*Math.cos(Math.hypot(x-cx,y-cy)/h*30-k.t*7):null});
-      if(u<.05){const a=k.t*9;for(const s of[-1,1]){disc(g,cx+s*Math.cos(a)*h*.045,cy+s*Math.sin(a)*h*.045,h*.045,k.ground);disc(g,cx+s*Math.cos(a)*h*.045,cy+s*Math.sin(a)*h*.045,h*.036)}}
+      if(u<-.1){const a=k.t*9;for(const s of[-1,1]){disc(g,cx+s*Math.cos(a)*h*.045,cy+s*Math.sin(a)*h*.045,h*.045,k.ground);disc(g,cx+s*Math.cos(a)*h*.045,cy+s*Math.sin(a)*h*.045,h*.036)}}
       else{
         const jet=clamp((u-.05)/.2,0,1)*(1-clamp((u-1.2)/3,0,1));if(jet>0){g.fillStyle=RED;for(const s of[-1,1]){g.beginPath();g.moveTo(cx,cy);g.lineTo(cx-h*.07,cy+s*h*.7*jet);g.lineTo(cx+h*.07,cy+s*h*.7*jet);g.fill()}}
         const n=22;g.fillStyle=INK;g.beginPath();for(let i=0;i<n*2;i++){const a=i/n*Math.PI,r=(R+8)*(i%2?1:1.13+.05*Math.sin(i*7));g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}g.fill();disc(g,cx,cy,R,u<4.4?'#fff':glow(u));
@@ -224,8 +226,8 @@ chapter({
     else plot(k.ch,{x0:0,x1:80,y0:0,y1:6200,curves:[{f:x=>67.4*x,dash:[6,5],c:col.soft},{f:x=>73*x,dash:[6,5],c:col.soft},{f:x=>k.m.H*x,w:3}],dots:[[k.v.d,k.v.s,col.red]],xs:[20,40,60,80].map(x=>[x,Math.round(x*3.2616)+' million ly']),ys:[[3017,'speed of NGC 4993']]});
   },
   say(k){
-    if(k.pick==='size'){const H=k.m.H;return`${H.toFixed(0)} km/s for every megaparsec. ${Math.abs(H-70)<3?'That is what the 2017 crash gave: 70, give or take 10.':'Two older methods say 67 and 73, the dashed lines, and nobody knows why they disagree. A wave gives a third opinion that owes nothing to either.'}`}
-    const u=k.v.u;return u<-.1?'The last orbits. Both LIGOs hear a chirp that lasted about 100 seconds.':u<.2?'They have touched. Nothing to see yet.':u<.6?'1.7 seconds later a flash of gamma rays hits the Fermi satellite. After 130 million years of travel, gravity and light arrived almost together.':u<4.59?'Quiet. All over the world, astronomers are swinging their telescopes at a patch of sky about 140 full Moons in size.':u<5.1?'10.9 hours: a telescope in Chile finds a new blue dot in the galaxy NGC 4993. It is hot, fast and full of fresh atoms.':u<5.89?'The blue fades and turns red. Heavy elements are soaking up the blue light: gold, platinum, strontium and more.':u<6.14?'Day 9: X-rays arrive, as the jet ploughs into the gas around it.':'Day 16 and after: radio waves too. The glow keeps rising until about day 150, then slowly fades.';
+    if(k.pick==='size'){const H=k.m.H;return`${H.toFixed(0)} km/s for every megaparsec. ${Math.abs(H-70)<3?'That’s what the 2017 crash gave: 70, give or take 10.':Math.abs(H-70)>15?'That’s far from anything anyone has measured. Real answers land between 60 and 80.':'Two older methods say 67 and 73, the dashed lines, and nobody knows why they disagree. A wave gives a third opinion that owes nothing to either.'}`}
+    const u=k.v.u;return u<-.1?'The last orbits. Both LIGOs hear a chirp that lasted about 100 seconds.':u<.2?'They have touched. Nothing to see yet.':u<.6?'1.7 seconds later a flash of gamma rays hits the Fermi satellite. After 130 million years of travel, gravity and light arrived almost together.':u<4.59?'Quiet. All over the world, astronomers are swinging their telescopes at a patch of sky about 140 full Moons in size.':u<5.1?'10.9 hours: a telescope in Chile finds a new blue dot in the galaxy NGC 4993. It’s hot, fast and full of fresh atoms.':u<5.89?'The blue fades and turns red. Heavy elements are soaking up the blue light: gold, platinum, strontium and more.':u<6.14?'Day 9: X-rays arrive, as the jet ploughs into the gas around it.':'Day 16 and after: radio waves too. The glow keeps rising until about day 150, then slowly fades.';
   },
   goals:[
     ['Catch the flash of gamma rays',k=>k.pick==='after'&&k.v.u>.24&&k.v.u<.57],
@@ -236,7 +238,7 @@ chapter({
     ['Your ring','Most of the gold on Earth was probably forged in crashes like this. This one made roughly ten Earths’ weight of gold and platinum, thrown out at up to a third of the speed of light.'],
     ['speed = growth × distance','The wave tells you the distance, because you know how loud such a crash is and hear how faint it got. The galaxy’s light tells you the speed. Divide them and you have how fast the universe grows, with no other yardstick needed.',1],
     ['Gravity travels at the speed of light','Light and gravity raced for 130 million years and finished 1.7 seconds apart, and the crash itself probably explains that gap. So the two speeds agree to about one part in a thousand trillion. That one measurement ended a whole shelf of rival theories of gravity.'],
-    ['What is drawn','The times are the real ones. The brightness curves and the colours of the cloud are sketches of how it changed.']
+    ['What’s drawn','The times are the real ones. The brightness curves and the colours of the cloud are sketches of how it changed.']
   ],
   art(g,w,h){const x=w/2,y=h*.63,R=Math.min(w,h)*.2,n=18;g.fillStyle=INK;g.beginPath();for(let i=0;i<n*2;i++){const a=i/n*Math.PI,r=i%2?R*1.05:R*(1.5+.18*Math.sin(i*5));g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.fill();disc(g,x,y,R,'#ffef9c');for(let i=0;i<60;i++){const b=BLOBS[i],r=Math.sqrt(b[0])*R*.92,a=b[1]*TAU;disc(g,x+Math.cos(a)*r,y+Math.sin(a)*r,R*.045,i%3?RED:INK)}}
 });
@@ -277,7 +279,7 @@ chapter({
     for(const[f,t]of[[1e-8,'one wave a few years'],[1e-3,'one in 17 minutes'],[100,'100 a second']])if(!small||f!==1e-8)word(g,t,X(f),h-13,{align:'center',size:small?11:14,bg:k.ground});
   },
   say(k){const n=k.m.who,M=10**k.v.M;
-    if(k.m.pta&&!n.length)return'So heavy that one wave takes months or years. Arrays of pulsars, dead stars that tick like clocks, already hear a background hum that is probably made by pairs like this, long before they crash.';
+    if(k.m.pta&&!n.length)return'So heavy that one wave takes months or years. Arrays of pulsars, dead stars that tick like clocks, already hear a background hum that’s probably made by pairs like this, long before they crash.';
     if(!n.length)return'Nobody hears this one. Bring it closer or change the weight.';
     if(n.includes('LISA')&&n.length>1)return'LISA would hear them circling first. Then they slide up out of its range, and later the detectors on the ground catch the crash. You could book your telescope in advance.';
     if(n.includes('LISA'))return`Only LISA. The last note is ${big(k.m.s.f1)} Hz, far too low for anything on the ground.${M>1e5?' Holes this heavy sit in the middles of galaxies.':''}`;
@@ -290,10 +292,10 @@ chapter({
   ],
   how:[
     ['f<sub>last</sub> ∝ 1 / M','Ten times the mass, ten times lower. Sixty suns end near 290 Hz. A million suns end at about a sixtieth of a hertz, one wave a minute.',1],
-    ['LISA','Three spacecraft in a triangle 2.5 million km wide, following the Earth around the Sun and shining lasers at each other. It is being built by ESA, with launch planned for about 2035.'],
+    ['LISA','Three spacecraft in a triangle 2.5 million km wide, following the Earth around the Sun and shining lasers at each other. It’s being built by ESA, with launch planned for about 2035.'],
     ['Longer and deeper','Cosmic Explorer, proposed in the United States, would have arms of 40 km. Europe’s Einstein Telescope would go underground and freeze its mirrors, both ideas KAGRA is trying first. Neither is under construction yet.'],
-    ['And sooner','LIGO and Virgo start listening again on 13 January 2027, with KAGRA joining later in the run. The one after that is planned for 2028.'],
-    ['What is simplified','The lines use the simplest formula for two equal, non-spinning holes, over their last four years. The LISA curve is a published approximation, Cosmic Explorer’s comes from the Build one poster, and the pulsar shape is a sketch.']
+    ['And sooner','LIGO and Virgo start listening again on 13 January 2027, with KAGRA joining later in the run. The one after that’s planned for 2028.'],
+    ['What’s simplified','The lines use the simplest formula for two equal, non-spinning holes, over their last four years. The LISA curve is a published approximation, Cosmic Explorer’s comes from the Build one poster, and the pulsar shape is a sketch.']
   ],
   art(g,w,h){const v=(a,b,y,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(w*a,h*.3);g.quadraticCurveTo(w*(a+.04),h*y,w*(a+b)/2,h*y);g.quadraticCurveTo(w*(b-.04),h*y,w*b,h*.3);g.fill();g.strokeStyle=INK;g.lineWidth=w*.014;g.stroke()};v(.03,.27,.5,'#fff');v(.33,.65,.74,'#fff');v(.7,.97,.9,'#fff');g.lineCap='round';g.strokeStyle=RED;g.lineWidth=w*.03;g.beginPath();g.moveTo(w*.42,h*.46);g.lineTo(w*.9,h*.6);g.stroke();disc(g,w*.9,h*.6,w*.04);g.lineCap='butt'}
 });

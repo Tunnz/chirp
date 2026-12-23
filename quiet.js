@@ -25,10 +25,10 @@ chapter({
   alt:'Weights hanging in a chain from a shaking frame, with a mirror at the bottom',stripAlt:'How much of the shaking reaches the mirror for each pitch',
   picks:[['top','On the surface, like LIGO'],['deep','Under a mountain, like KAGRA']],
   sliders:{
-    f:{label:'How fast the ground shakes',min:-1,max:1.5,step:.005,val:-.35,fmt:v=>sig(10**v,2)+' times a second'},
+    f:{label:'How fast the ground shakes',min:-1,max:1.5,step:.005,val:-.35,fmt:v=>Math.abs(v)<.004?'once a second':sig(10**v,2)+' times a second'},
     n:{label:'Pendulums in a chain',min:0,max:4,step:1,val:1,fmt:v=>['none','one','two','three','four'][Math.round(v)]}
   },
-  live:k=>[['Ground moves',len(k.m.g)],['Mirror moves',k.m.x<1e-15?big(k.m.x)+' m':len(k.m.x)],[k.m.T>1?'Worse by':'Quieter by',big(k.m.T>1?k.m.T:1/k.m.T)+' ×']],
+  live:k=>[['Ground moves',len(k.m.g)],['Mirror moves',k.m.x<1e-15?big(k.m.x)+' m':len(k.m.x)],Math.abs(k.m.T-1)<.02?['Difference','none']:[k.m.T>1?'Worse by':'Quieter by',big(k.m.T>1?k.m.T:1/k.m.T)+' ×']],
   start(k){k.m.ph=0},
   draw(k){
     const{g,w,h}=fit(k.cv),f=10**k.v.f,n=Math.round(k.s.n),deep=k.pick==='deep',q=chain(n,f);k.m.T=Math.hypot(...q[q.length-1]);k.m.g=groundAt(f,deep);k.m.x=k.m.g*k.m.T;
@@ -56,7 +56,7 @@ chapter({
   ],
   how:[
     ['(f<sub>0</sub> / f)² per pendulum','Above its own rhythm f<sub>0</sub>, each pendulum passes on less and less. Four in a row multiply. LIGO’s mirrors weigh 40 kg and hang at the end of a chain of four, on glass threads 0.4 mm thick.',1],
-    ['Pushing back','Under the chain sit platforms that feel the ground and push the other way, like noise-cancelling headphones. They are left out here. Together with the pendulums they beat the ground’s shaking so well that the warmth in the mirror’s own atoms matters more.'],
+    ['Pushing back','Under the chain sit platforms that feel the ground and push the other way, like noise-cancelling headphones. They’re left out here. Together with the pendulums they beat the ground’s shaking so well that the warmth in the mirror’s own atoms matters more.'],
     ['Why KAGRA lives under a mountain','KAGRA’s tunnels are more than 200 m below ground at Kamioka in Japan, inside hard rock. No wind, no trucks, steady temperature. The factor of a hundred used here is a rule of thumb, and it changes with pitch and weather.'],
     ['It still felt the big one','On 1 January 2024 the Noto earthquake struck about 120 km away. It damaged 9 of KAGRA’s 20 mirror suspensions. The team repaired them and was listening again in June 2025.']
   ],
@@ -98,7 +98,7 @@ chapter({
   },
   strip(k){const l=Math.log10(k.m.T),f=q=>x=>Math.log10(hum(q,10**x)),o=k.pick==='sap'?'glass':'sap';plot(k.ch,{x0:.6,x1:2.6,y0:-1.1,y1:2.4,at:Math.min(l,2.6),curves:[{f:f(o),dash:[6,5],c:col.soft},{f:f(k.pick)}],dots:[[Math.min(l,2.6),Math.log10(k.m.h)]],xs:[[.6,'4 K'],[1.301,'20 K'],[1.886,'liquid nitrogen'],[2.477,'your room']],ys:[[0,'LIGO’s glass mirror',col.red],[2,'100 × louder']]})},
   say(k){
-    const T=k.m.T;if(k.pick==='glass')return T>250?'At room temperature this pure glass is wonderfully quiet, which is why LIGO uses it warm.':T>50?'Colder should be calmer, but glass is a jumble inside. As it cools, its atoms start to flip between places and it gets louder, not quieter.':'Glass is at its worst around here. It also cannot get rid of heat once cold, so it never reaches the temperature of the refrigerator.';
+    const T=k.m.T;if(k.pick==='glass')return T>250?'At room temperature this pure glass is wonderfully quiet, which is why LIGO uses it warm.':T>50?'Colder should be calmer, but glass is a jumble inside. As it cools, its atoms start to flip between places and it gets louder, not quieter.':'Glass is at its worst around here. It also can’t get rid of heat once cold, so it never reaches the temperature of the refrigerator.';
     return T<24?'This is where KAGRA wants to be. The atoms are almost still, and heat runs up the sapphire threads as fast as the laser brings it.':T-k.v.c>4?'The laser is warming the mirror faster than its four threads can carry the heat away.':'Sapphire is a crystal, every atom in its place. Keep cooling: below about 40 K it calms down and carries heat very well.';
   },
   goals:[
@@ -108,9 +108,9 @@ chapter({
   ],
   how:[
     ['shaking ∝ √T','Halve the temperature and the jitter drops by a third. Going from 300 K to 20 K makes it about four times smaller, if the material plays along.',1],
-    ['The trouble with a cold laser target','To see better you want more light. More light means more heat, and it can only leave through four sapphire threads 1.6 mm thick, because inside a vacuum there is no air to help. This model uses KAGRA’s published threads and mirror, and lands on 22 K at 340 kW, the same as the design.'],
-    ['Where KAGRA is now','It is the first large detector built both underground and for the cold. In 2019 its mirrors reached about 20 K, then frost formed on them and cooling was paused. Getting cold and staying clean is what the team is working on. Its best reach in 2025 was about 7 to 8 megaparsecs, against about 160 for LIGO, so it is young, not finished.'],
-    ['What is simplified','The temperatures come from a real heat balance. The two humming curves are sketches that show the direction, not measurements. In a real detector the thin coating on the mirror hums loudest.']
+    ['The trouble with a cold laser target','To see better you want more light. More light means more heat, and it can only leave through four sapphire threads 1.6 mm thick, because inside a vacuum there’s no air to help. This model uses KAGRA’s published threads and mirror, and lands on 22 K at 340 kW, the same as the design.'],
+    ['Where KAGRA is now','It’s the first large detector built both underground and for the cold. In 2019 its mirrors reached about 20 K, then frost formed on them and cooling was paused. Getting cold and staying clean is what the team is working on. Its best reach in 2025 was about 7 to 8 megaparsecs, against about 160 for LIGO, so it’s young, not finished.'],
+    ['What’s simplified','The temperatures come from a real heat balance. The two humming curves are sketches that show the direction, not measurements. In a real detector the thin coating on the mirror hums loudest.']
   ],
   art(g,w,h){const s=w*.1;for(let i=0;i<8;i++)for(let j=0;j<6;j++){const x=w*.15+i*s,y=h*.42+j*s;g.strokeStyle=INK;g.lineWidth=w*.008;if(i<7){g.beginPath();g.moveTo(x,y);g.lineTo(x+s,y);g.stroke()}if(j<5){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+s);g.stroke()}}for(let i=0;i<8;i++)for(let j=0;j<6;j++){const x=w*.15+i*s,y=h*.42+j*s,q=Math.max(0,1-i/4)*s*.3;for(let a=0;a<(q>2?3:1);a++)disc(g,x+q*Math.sin(a*2.1+i+j*3),y+q*Math.cos(a*2.1+j),s*.2,(i+j)%2?RED:INK)}}
 });
@@ -128,7 +128,7 @@ const quantum=(f,d,dB=0,a=null)=>{const K=kick(f,d);return sql(f,d)*Math.sqrt((1
 const CLOUD=Array.from({length:420},(_,i)=>{const b=BLOBS[i],r=Math.sqrt(-2*Math.log(Math.max(1e-4,b[0]))),a=b[1]*TAU;return[r*Math.cos(a),r*Math.sin(a)]});
 chapter({
   id:'quantum',part:2,name:'Grainy light',ground:'#f29bd0',ask:'What if light itself is too noisy?',
-  lead:'Light comes in grains, and they arrive at random, like rain. Quantum physics will not let you make them perfectly even. But it does let you choose where the mess goes.',
+  lead:'Light comes in grains, and they arrive at random, like rain. Quantum physics won’t let you make them perfectly even. But it does let you choose where the mess goes.',
   alt:'Grains of light raining on a mirror, and a cloud showing how uncertain they are',stripAlt:'Quantum noise against pitch, with and without squeezing',
   picks:[['fixed','Squeeze it one way'],['pipe','Add the 300 m pipe']],
   sliders:{
@@ -209,16 +209,16 @@ chapter({
     let used=-99;for(const[d,n]of FARS){const r=d*s;if(r<h*.09||r>h*.95||Math.abs(r-used)<h*.09)continue;used=r;ring(g,cx,cy,r,2,INK,[3,7]);const a=-.62,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;if(y>14)word(g,n,Math.min(x,w-150),y,{size:w<620?12:14,bg:k.ground})}
   },
   strip(k){const q=k.m.q,L=f=>x=>Math.log10(f(10**x,q));plot(k.ch,{x0:.5,x1:3.5,y0:-25.2,y1:-21.4,curves:[{f:L(rumble),c:col.soft,dash:[2,5]},{f:L(warm),c:col.soft,dash:[9,6]},{f:L(quantumOf),c:col.red,w:2},{f:L(allNoise),w:3.4}],xs:[[1,'10 Hz'],[2,'100 Hz'],[3,'1,000 Hz']],ys:[[-23,'10⁻²³'],[-24,'10⁻²⁴'],[-25,'10⁻²⁵']]})},
-  say(k){const R=k.m.R;return`${R<54/3.26?'It would not even reach the nearest big cluster of galaxies.':R<100?'Good enough for our neighbourhood.':R<220?'That is in the same class as LIGO today, which reaches about 160 megaparsecs, 520 million light-years.':R<1000?'Better than anything running today.':'This would hear neutron stars across much of the universe.'} In the chart, red is grainy light, dashes are warm mirrors, dots are the ground.`},
+  say(k){const R=k.m.R;return`${R<54/3.26?'It wouldn’t even reach the nearest big cluster of galaxies.':R<100?'Good enough for our neighbourhood.':R<220?'That’s in the same class as LIGO today, which reaches about 160 megaparsecs, 520 million light-years.':R<1000?'Better than anything running today.':'This would hear neutron stars across much of the universe.'} In the chart, red is grainy light, dashes are warm mirrors, dots are the ground.`},
   goals:[
     ['Hear the 2017 gold crash, 130 million light-years away, with arms of 1 km or less',k=>10**k.v.L<=1.005&&k.m.R*3.2616>=130],
     ['Reach a billion light-years without going past LIGO’s 4 km',k=>10**k.v.L<=4.02&&k.m.R*3.2616>=1000],
     ['Hear at least one neutron star crash a day',k=>k.m.N>=365]
   ],
   how:[
-    ['N ∝ reach³','Hear twice as far and the space you listen to is eight times bigger. That is why teams spend years on a 10% quieter mirror. The number of crashes a year here uses 60 per cubic gigaparsec, the middle of a wide range.',1],
+    ['N ∝ reach³','Hear twice as far and the space you listen to is eight times bigger. That’s why teams spend years on a 10% quieter mirror. The number of crashes a year here uses 60 per cubic gigaparsec, the middle of a wide range.',1],
     ['Three enemies','The ground wins below about 20 Hz. Warm mirrors matter in the middle. Grainy light rules the high notes. Fix one and the next takes over, which is what makes it a design problem and not a shopping list.'],
-    ['What is real here','Grainy light uses the actual formula, including the kicks on the mirror. The other two are simple curves fitted so that LIGO’s settings give LIGO’s reach. Very long reaches come out too long, because the expansion of the universe is left out.']
+    ['What’s real here','Grainy light uses the actual formula, including the kicks on the mirror. The other two are simple curves fitted so that LIGO’s settings give LIGO’s reach. Very long reaches come out too long, because the expansion of the universe is left out.']
   ],
   art(g,w,h){const x=w*.5,y=h*.66,R=Math.min(w,h)*.28;for(let i=0;i<120;i++){const b=BLOBS[i],X=b[0]*w,Y=h*.3+b[1]*h*.7,d=Math.hypot(X-x,Y-y);if(d<R*1.1)continue;g.save();g.translate(X,Y);g.rotate(b[2]*3);g.fillStyle=INK;g.beginPath();g.ellipse(0,0,w*.02,w*.007,0,0,TAU);g.fill();g.restore()}disc(g,x,y,R,'#fff');for(let i=0;i<26;i++){const b=BLOBS[200+i],r=Math.sqrt(b[0])*R*.85,a=b[1]*TAU;g.save();g.translate(x+Math.cos(a)*r,y+Math.sin(a)*r);g.rotate(b[2]*3);g.fillStyle=RED;g.beginPath();g.ellipse(0,0,w*.02,w*.007,0,0,TAU);g.fill();g.restore()}ring(g,x,y,R,w*.02);disc(g,x,y,w*.025)}
 });

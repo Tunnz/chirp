@@ -1,39 +1,27 @@
 # Chirp
 
-Twenty-six physics toys with sliders, on two walls of posters.
+Astronomy from zero, as a playground. A short scrolling story, then forty-three toys with sliders on five walls: black holes, planets, telescopes, galaxies and detectors. Every toy has challenges with hints, a plain explanation, and the physics behind a "Go deeper" button. Many come with an experiment you can do at home.
 
-**Black holes.** Merge two holes and hear the chirp, bend light with an Einstein lens, throw planets into orbit, slow down time, get spaghettified, and more. One mode follows Theory Problem 1 (GW150914) from IPhO 2018.
+Live at https://tunnz.github.io/chirp/
 
-**Detectors.** How LIGO, Virgo and KAGRA measure a change smaller than a proton: split a laser, trap it between mirrors, pump out the air, hang the mirrors, freeze them, squeeze the light. Then dig the first wave out of the real recording and find where it came from.
-
-Plain HTML, CSS and JavaScript. No build step.
-
-## Run it
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000.
+It's plain HTML, CSS and JavaScript. No build step, no libraries, no tracking. Open `index.html` through any web server, for example `python3 -m http.server`.
 
 ## Files
 
-| File | What is in it |
-|---|---|
-| `index.html`, `style.css`, `app.js` | the two walls of posters and page switching |
-| `kit.js` | shared sliders, charts and drawing |
-| `waves.js` | Crash: inspiral, merger, ringdown, signal matching, IPhO mode |
-| `light.js` | Einstein's lens, What it looks like |
-| `motion.js` | Orbits, Spin |
-| `holes.js` | Squeeze, Sizes, Slow time, Spaghetti, Evaporate |
-| `story.js` | History, Guess |
-| `detect.js` | Split light, Stretch, Tiny, Bounce, Nothing |
-| `quiet.js` | Hold still, Cold, Grainy light, Build one |
-| `catch.js` | Dig it out, Where, Wave or raven, Gold, Bigger ears |
-| `data.js` | the GW150914 recording and a map of the land |
+`kit.js` holds the shared parts: storage, number words, drawing helpers, and `run()`, which turns a chapter object into a page. `plain.js` has the simple explanations, hints, home experiments and the word list. `zero.js` is the scrolling story. `app.js` builds the home page and moves between pages.
 
-Each poster says what is simplified. Sources are listed at the bottom of the wall.
+The toys live here:
+
+- Black holes: `light.js`, `motion.js`, `holes.js`, `waves.js`, `story.js`
+- Detectors: `detect.js`, `quiet.js`, `catch.js`, with real data in `data.js`
+- Planets: `planets.js`
+- Telescopes: `scopes.js`
+- Galaxies: `cosmos.js`
+
+To add a toy, copy a small `chapter({...})`, give it a new `id`, add that id to `ORDER` in `app.js`, and write its plain explanation in `plain.js`.
+
+When you upload a change, raise the `?v=` number on every file in `index.html`. That makes browsers fetch the new files instead of mixing them with saved old ones.
 
 ## Data
 
-The recording in `data.js` is four seconds of LIGO data around GW150914, from the [Gravitational Wave Open Science Center](https://gwosc.org) (CC BY 4.0), resampled to 1024 Hz. The land map comes from [Natural Earth](https://www.naturalearthdata.com) (public domain).
+The recording in `data.js` is four seconds of LIGO data around GW150914, from the [Gravitational Wave Open Science Center](https://gwosc.org) (CC BY 4.0), resampled to 1024 Hz. The land map comes from [Natural Earth](https://www.naturalearthdata.com) (public domain). All other sources are listed at the bottom of the home page.

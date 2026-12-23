@@ -13,7 +13,7 @@ chapter({
     q:{label:'Squeeze',min:0,max:1,step:.0005,val:.35,fmt:(v,k)=>len(2*k.m.size(v))+' wide'},
     v:{label:'Throw pebbles at',min:0,max:8.4768,step:.002,val:5.75,fmt:v=>v>8.476?'the speed of light':speedWord(10**v)}
   },
-  live:k=>{const R=k.m.R,M=k.m.M;return[['Escape speed',R<=rsOf(M)*1.0005?'none':speedWord(Math.sqrt(2*G*M/R))],['One teaspoon weighs',big(M/(4/3*Math.PI*R**3)*5e-6)+' kg'],['Hole at',len(2*rsOf(M))+' wide']]},
+  live:k=>{const R=k.m.R,M=k.m.M;return[['Escape speed',R<=rsOf(M)*1.0005?'none':speedWord(Math.sqrt(2*G*M/R))],['One teaspoon weighs',big(Math.min(M,M/(4/3*Math.PI*R**3)*5e-6))+' kg'],['Hole at',len(2*rsOf(M))+' wide']]},
   start(k){k.m.size=q=>{const[,m,r]=THINGS[k.pick],a=Math.log(r),b=Math.log(rsOf(m)*.85);return Math.exp(a+(b-a)*q)};k.m.peb=[];k.m.next=0},
   change(k,n){if(!n)k.m.peb=[]},
   draw(k){
@@ -39,7 +39,7 @@ chapter({
   },
   say(k){
     const[n]=THINGS[k.pick],v2=2*G*k.m.M/k.m.R;
-    if(k.m.made)return`That is it. Squeezed to ${len(2*rsOf(k.m.M))} across, ${n} would be a black hole. The mass has not changed, so anything far away would feel no difference at all.`;
+    if(k.m.made)return`That’s it. Squeezed to ${len(2*rsOf(k.m.M))} across, ${n} would be a black hole. The mass hasn’t changed, so anything far away would feel no difference at all.`;
     return v2<10**(2*k.v.v)?'The white pebbles are fast enough to leave for good.':'Every pebble falls back. Throw harder, or squeeze less.';
   },
   goals:[
@@ -50,7 +50,7 @@ chapter({
   how:[
     ['r<sub>s</sub> = 2GM / c<sup>2</sup>','Set the escape speed equal to the speed of light and this drops out. John Michell did it in 1783 with Newton’s laws and called the results dark stars. Einstein’s theory gives the same size, by a very different route.',1],
     ['Who does the squeezing?','A dying star. While it burns, heat holds it up. When the fuel runs out, the middle collapses. Small stars stop at a white dwarf the size of the Earth, bigger ones at a neutron star the size of a city. The heaviest have nothing left to stop them.'],
-    ['The Sun will not do it','It is too light. And if it did turn into a black hole tonight, the Earth would carry on round it in the same orbit, just in the dark. Black holes pull no harder than anything else of the same mass.']
+    ['The Sun won’t do it','It’s too light. And if it did turn into a black hole tonight, the Earth would carry on round it in the same orbit, just in the dark. Black holes pull no harder than anything else of the same mass.']
   ],
   art(g,w,h){const x=w/2,y=h*.6,R=Math.min(w,h)*.3;for(let i=0;i<7;i++){const r=R*(1-i*.125);ring(g,x,y,r,Math.max(1.5,R*(.02+i*.012)))}disc(g,x,y,R*.2);g.fillStyle=INK;for(let i=0;i<8;i++){const a=i/8*TAU+.39;g.save();g.translate(x+Math.cos(a)*R*1.28,y+Math.sin(a)*R*1.28);g.rotate(a);g.beginPath();g.moveTo(-R*.17,0);g.lineTo(R*.12,-R*.13);g.lineTo(R*.12,R*.13);g.fill();g.restore()}}
 });
@@ -61,7 +61,7 @@ const ZOO=[
   ['A marble',.008,0,'About 1.6 cm across.'],
   ['The Earth as a black hole',.00887,1,'All six thousand billion billion tonnes of it, 1.8 cm across.'],
   ['A football',.11,0,'22 cm across.'],
-  ['Jupiter as a black hole',2.82,1,'It would fit in a living room. The living room would not survive.'],
+  ['Jupiter as a black hole',2.82,1,'It would fit in a living room. The living room wouldn’t survive.'],
   ['Mount Fuji',3776/2,0,'Its height, 3,776 m, is drawn as the width.'],
   ['The Sun as a black hole',2953,1,'Six kilometres across. You could cycle round it in an hour.'],
   ['Gaia BH1',9.3*2953,1,'The nearest one known, 1,560 light-years away. About 9.3 suns, quietly circled by a star like ours.'],
@@ -107,9 +107,9 @@ chapter({
     ['Go all the way out to the biggest',k=>ZOO[k.m.i][0]==='TON 618'&&k.v.z>.97]
   ],
   how:[
-    ['Twice the mass, twice the width','Ordinary things do not work like that. Put two balls of clay together and the new ball is only a quarter wider. For black holes the width grows in step with the mass, so the big ones get enormous.'],
-    ['The big ones are thin','Divide the mass of TON 618 by the space inside its edge and you get something lighter than air. You do not need crushing density to make a black hole, only enough stuff in one place.'],
-    ['How the sizes are worked out','Each hole is drawn as if it does not spin, 5.9 km of width for every sun of mass. A fast spinner would be up to half as wide. The masses come from orbits, gravitational waves and gas speeds, and most are known to about 10%. TON 618 is much less certain.']
+    ['Twice the mass, twice the width','Ordinary things don’t work like that. Put two balls of clay together and the new ball is only a quarter wider. For black holes the width grows in step with the mass, so the big ones get enormous.'],
+    ['The big ones are thin','Divide the mass of TON 618 by the space inside its edge and you get something lighter than air. You don’t need crushing density to make a black hole, only enough stuff in one place.'],
+    ['How the sizes are worked out','Each hole is drawn as if it doesn’t spin, 5.9 km of width for every sun of mass. A fast spinner would be up to half as wide. The masses come from orbits, gravitational waves and gas speeds, and most are known to about 10%. TON 618 is much less certain.']
   ],
   art(g,w,h){const b=h*.93,r=[.04,.075,.14,.27,.52].map(q=>q*Math.min(w,h));let x=w*.06;for(const q of r){x+=q;disc(g,x,b-q,q);x+=q*1.12}}
 });
@@ -136,7 +136,7 @@ chapter({
     m:{label:'Mass of the hole',min:.7,max:10,step:.01,val:6.63,fmt:v=>sunsOf(10**v),hole:1},
     e:{label:'Time since you let go',min:0,max:9,step:.01,val:1.2,fmt:(v,k)=>time(v*k.m.rs()/CC),on:['fall']}
   },
-  live:k=>k.pick==='hover'?[]:[['You are at',k.m.x<=0?'the centre':(k.m.x).toFixed(2)+' radii'],['Friend sees you at',k.m.y<1.0005?'1.000… radii':k.m.y.toFixed(3)+' radii'],['Your light is dimmed to',k.m.dim<1e-3?'nothing':(k.m.dim*100).toFixed(1)+'%']],
+  live:k=>k.pick==='hover'?[]:[['You’re at',k.m.x<=0?'the centre':(k.m.x).toFixed(2)+' radii'],['Friend sees you at',k.m.y<1.0005?'1.000… radii':k.m.y.toFixed(3)+' radii'],['Your light is dimmed to',k.m.dim<1e-3?'nothing':(k.m.dim*100).toFixed(1)+'%']],
   start(k){k.m.rs=()=>10**k.s.m*RS_KM*1e3;k.m.a=0;k.m.b=0},
   draw(k){
     const{g,w,h}=fit(k.cv),v=k.v;g.fillStyle=k.ground;g.fillRect(0,0,w,h);const small=w<620;
@@ -169,9 +169,9 @@ chapter({
     }
   },
   say(k){
-    if(k.pick==='hover')return`Hover here for one hour and ${time(3600*k.m.f)} go by at home. You would not feel time slow down. Your watch ticks normally to you, and everyone else seems to be in a hurry.`;
+    if(k.pick==='hover')return`Hover here for one hour and ${time(3600*k.m.f)} go by at home. You wouldn’t feel time slow down. Your watch ticks normally to you, and everyone else seems to be in a hurry.`;
     if(k.m.x<=0)return'You have reached the centre, where the theory stops working. Your friend still sees you outside the edge, falling ever slower and fading away.';
-    return k.m.x<1?'You crossed the edge and felt nothing special. Your friend never sees it happen: your picture slows, fades and stops at the edge.':'You are both still in touch, but your friend already sees you slightly behind and a little dimmer.';
+    return k.m.x<1?'You crossed the edge and felt nothing special. Your friend never sees it happen: your picture slows, fades and stops at the edge.':'You’re both still in touch, but your friend already sees you slightly behind and a little dimmer.';
   },
   goals:[
     ['Make one hour cost seven years, like the water planet in Interstellar',k=>k.pick==='hover'&&k.m.f>52000&&k.m.f<71000],
@@ -220,7 +220,7 @@ chapter({
   },
   say(k){
     const e=tide(10**k.s.m,1);
-    return e<10?`With a hole this big you would cross the edge in one piece, feeling only ${big(e)} g of stretch. The trouble comes later, inside.`:`At the edge of this hole the stretch would be ${big(e)} g. You would be torn apart about ${len(rsOf(10**k.s.m*MSUN)*Math.cbrt(e/10))} from the centre, ${e>1e3?'long ':''}before you got there.`;
+    return e<10?`With a hole this big you would cross the edge in one piece, feeling only ${big(e)} g of stretch. The trouble comes later, inside.`:`At the edge of this hole the stretch would be ${big(e)} g. ${e<60?'That would hurt you badly before you even crossed.':`It would kill you about ${len(rsOf(10**k.s.m*MSUN)*Math.cbrt(e/60))} from the centre, ${e>1e4?'long ':''}before you got there.`}`;
   },
   goals:[
     ['Become spaghetti outside the edge of a hole of about 10 suns',k=>k.s.m>.9&&k.s.m<1.1&&k.m.a>3000&&k.s.x>0],
@@ -228,8 +228,8 @@ chapter({
     ['Find the smallest hole you could survive entering: 9 to 11 g at the edge',k=>{const e=tide(10**k.s.m,1);return k.s.x<.004&&e>9&&e<11}]
   ],
   how:[
-    ['Δg = 2GMh / r<sup>3</sup>','The difference between the pull on your head and your feet. It falls off with the cube of distance. A bigger hole has its edge so much further out that the stretch there is gentler, not stronger.',1],
-    ['You already know this force','The Moon pulls harder on the near side of the Earth than on the far side. That stretches the oceans and gives us two tides a day. Spaghettification is a high tide that does not stop.'],
+    ['Δg = 2GMh / r<sup>3</sup>','The difference between the pull on your head and your feet. It falls off with the cube of distance. A bigger hole has its edge so much further out that the stretch there’s gentler, not stronger.',1],
+    ['You already know this force','The Moon pulls harder on the near side of the Earth than on the far side. That stretches the oceans and gives us two tides a day. Spaghettification is a high tide that doesn’t stop.'],
     ['It happens to stars','When a star wanders too close to a giant hole it gets pulled into a stream of gas. Half falls in and flares brighter than a whole galaxy. Astronomers have caught dozens of these, and call them tidal disruption events.|The limits for injury here are rough guesses. Nobody has tested them.']
   ],
   art(g,w,h){const x=w/2;disc(g,x,h*1.24,h*.42);g.strokeStyle=INK;g.lineCap='round';g.lineWidth=Math.max(4,h*.022);for(const d of[-1,1]){g.beginPath();g.moveTo(x+d*h*.035,h*.52);g.bezierCurveTo(x+d*h*.07,h*.62,x-d*h*.035,h*.7,x+d*h*.012,h*.86);g.stroke()}astronaut(g,x,h*.46,h*.27,{stretch:1.35})}
@@ -271,8 +271,8 @@ chapter({
   say(k){
     if(k.m.run!=null)return k.m.run>=1?'Gone. In its last second it would have released more energy than millions of large hydrogen bombs.':'Time is hugely sped up. Notice how slowly it goes at first, and how quickly at the end.';
     const m=10**k.s.m,T=HK.T(m),L=HK.life(m);
-    if(T<2.7255)return`At ${big(T)} K this hole is colder than empty space, which sits at 2.7 K. It soaks up more heat than it gives off, so for now it is growing. Its own clock would run for ${time(L)}.`;
-    return`This one glows at ${big(T)} K and has ${time(L)} left${L<AGE?', less than the age of the universe':''}. It is ${len(2*rsOf(m))} wide.`;
+    if(T<2.7255)return`At ${big(T)} K this hole is colder than empty space, which sits at 2.7 K. It soaks up more heat than it gives off, so for now it’s growing. Its own clock would run for ${time(L)}.`;
+    return`This one glows at ${big(T)} K and has ${time(L)} left${L<AGE?', less than the age of the universe':''}. It’s ${len(2*rsOf(m))} wide.`;
   },
   goals:[
     ['Find a hole that would live exactly as long as the universe has so far',k=>Math.abs(HK.life(10**k.s.m)/AGE-1)<.2],
@@ -280,9 +280,9 @@ chapter({
     ['Watch one evaporate to the very end',k=>k.m.gone]
   ],
   how:[
-    ['T = ħc<sup>3</sup> / 8πGMk','One line with quantum physics, gravity and heat all in it. It is on Hawking’s gravestone in Westminster Abbey. Small mass, high temperature.',1],
-    ['Nobody has seen it','A hole of one sun would glow at 62 billionths of a degree. That is hopeless to detect. If tiny holes were made in the Big Bang, some could be going off about now as bursts of gamma rays. People are looking.'],
-    ['What is simplified','The life times count light only. Hot holes also give off electrons, quarks and everything else, so the real ones die faster: a hole finishing today would have started near 5 × 10¹¹ kg, not 1.7 × 10¹¹.|The pairs of dots are a popular cartoon, not the real calculation. Hawking said so himself.']
+    ['T = ħc<sup>3</sup> / 8πGMk','One line with quantum physics, gravity and heat all in it. It’s on Hawking’s gravestone in Westminster Abbey. Small mass, high temperature.',1],
+    ['Nobody has seen it','A hole of one sun would glow at 62 billionths of a degree. That’s hopeless to detect. If tiny holes were made in the Big Bang, some could be going off about now as bursts of gamma rays. People are looking.'],
+    ['What’s simplified','The life times count light only. Hot holes also give off electrons, quarks and everything else, so the real ones die faster: a hole finishing today would have started near 5 × 10¹¹ kg, not 1.7 × 10¹¹.|The pairs of dots are a popular cartoon, not the real calculation. Hawking said so himself.']
   ],
   art(g,w,h){const x=w/2,y=h*.6,R=Math.min(w,h)*.17;let s=5;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<150;i++){const a=r()*TAU,d=R*(1.25+r()**1.6*3.2);disc(g,x+Math.cos(a)*d,y+Math.sin(a)*d,R*(.09-.018*d/R)+.6,i%3?INK:'#fff')}disc(g,x,y,R)}
 });

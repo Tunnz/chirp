@@ -45,7 +45,7 @@ chapter({
   strip(k){plot(k.ch,{x0:-1600,x1:1600,y0:0,y1:1.08,at:k.m.d,curves:[{f:bright}],dots:[[k.m.d,k.m.I]],xs:[-1600,-1064,-532,0,532,1064,1600].map(x=>[x,x?Math.abs(x)+' nm':'arms equal']),ys:[[1,'all the light comes out']]})},
   say(k){
     if(k.m.g>0)return'A passing wave stretches one arm while it squashes the other, so the light flickers. This is drawn about a hundred billion times too strong.';
-    const I=k.m.I;return I<.01?'Dark. Every crest from one arm meets a dip from the other. The light is not lost: it all goes back towards the laser.':I>.985?'Bright. Crest meets crest. You moved a mirror by about a quarter of a wavelength, 266 millionths of a millimetre, and that did it.':'Somewhere in between. On this slope the smallest nudge of a mirror changes the brightness.';
+    const I=k.m.I;return I<.01?'Dark. Every crest from one arm meets a dip from the other. The light isn’t lost: it all goes back towards the laser.':I>.985?'Bright. Crest meets crest. Going from dark to bright takes a quarter of a wavelength, 266 millionths of a millimetre.':'Somewhere in between. On this slope the smallest nudge of a mirror changes the brightness.';
   },
   goals:[
     ['Make it completely dark with the mirrors in two different places',k=>Math.abs(k.s.x-k.s.y)>100&&bright(k.s.x-k.s.y)<.002&&k.m.g<=0],
@@ -54,7 +54,7 @@ chapter({
   ],
   how:[
     ['P = P<sub>0</sub> sin²(2πΔL/λ)','The light goes out and back, so moving a mirror by ΔL changes the path by twice that. LIGO’s laser is infrared with a wavelength λ of 1,064 nm. Moving one arm by half of that takes you from dark to bright and back to dark.',1],
-    ['So is the light bent?','No, and LIGO works hard to avoid that. Light bends, or refracts, when it goes from one material into another, like a straw in water. Here it is only split and reflected. What gives the wave away is timing: did the two halves come back in step? The Nothing poster shows what happens if air does bend the light.'],
+    ['So is the light bent?','No, and LIGO works hard to avoid that. Light bends, or refracts, when it goes from one material into another, like a straw in water. Here it’s only split and reflected. What gives the wave away is timing: did the two halves come back in step? The Nothing poster shows what happens if air does bend the light.'],
     ['An old trick','Albert Michelson built this in the 1880s to look for the stuff light was supposed to travel through. He found nothing, which helped make room for Einstein. His light travelled 11 metres. In LIGO each arm is 4 km, and mirrors make it act like more than 1,000 km.'],
     ['Why sit in the dark?','LIGO is parked just beside perfect darkness. A small change is far easier to notice against black than against a bright beam, the way you can see a match at night but not at noon.']
   ],
@@ -78,7 +78,7 @@ function pull(th,ph,ps){
 }
 chapter({
   id:'stretch',part:2,name:'Stretch',ground:'#ffb199',ask:'What does a gravitational wave do to you?',
-  lead:'It makes you taller and thinner, then shorter and wider, over and over. The L in the middle is a detector. Turn the wave until it cannot be missed, then until it cannot be felt.',
+  lead:'It makes you taller and thinner, then shorter and wider, over and over. The L in the middle is a detector. Turn the wave until it can’t be missed, then until it can’t be felt.',
   alt:'A field of dots being stretched and squashed by a passing wave, with an L-shaped detector in the middle',stripAlt:'How strongly the detector feels the wave for each direction',
   sliders:{
     th:{label:'Wave comes from',min:0,max:90,step:1,val:25,fmt:v=>v<1?'straight above':v>89?'the horizon':Math.round(v)+'° off vertical'},
@@ -137,7 +137,7 @@ chapter({
   strip(k){plot(k.ch,{x0:0,x1:17,y0:-22,y1:-2,at:k.v.L,curves:[{f:x=>x+k.v.h}],dots:[[k.v.L,k.v.L+k.v.h,RED]],xs:[[0,'1 m'],[3.6,'arm'],[7.1,'Earth'],[11.17,'to the Sun'],[16.6,'nearest star']],ys:[[Math.log10(1.68e-15),'a proton'],[-9.97,'an atom'],[-4.1,'a hair']]})},
   say(k){
     const d=k.m.d,q=k.m.q,r=q[1]/d,n=near(10**k.v.L,SPANS);
-    return`${n?n[1][0].toUpperCase()+n[1].slice(1):'A length of '+len(10**k.v.L)} changes by ${r>1.4?'1/'+big(r)+' of '+q[0]:r>.7?'about '+q[0]:big(1/r)+' times '+q[0]}. ${r>100?'And yet it has been measured.':q[2]}`;
+    return`${n?n[1][0].toUpperCase()+n[1].slice(1):'A length of '+len(10**k.v.L)} changes by ${r>=10?'1/'+big(r)+' of '+q[0]:r>1.4?'about '+Math.round(100/r)+'% of '+q[0]:r>.7?'about '+q[0]:big(1/r)+' times '+q[0]}. ${r>100?'And yet it has been measured.':q[2]}`.trim();
   },
   goals:[
     ['With a wave of 10⁻²¹, find the length that changes by one atom',k=>Math.abs(k.s.h+21)<.05&&Math.abs(Math.log10(k.m.d/1.06e-10))<.2],
@@ -147,7 +147,7 @@ chapter({
   how:[
     ['10⁻²¹','One part in a thousand billion billion. Stretch the whole distance from here to the Sun by that much and it changes by about one atom. The first wave ever caught was this strong.'],
     ['Smaller than the thing that measures it','A mirror is made of atoms, and each atom is a hundred million times bigger than the change. It works because the beam is wide and touches huge numbers of atoms at once. Their jitters average out, and what is left is where the surface is.'],
-    ['How small can they go?','LIGO’s own figure is one ten-thousandth of the width of a proton. That is like noticing the distance to the nearest star change by the width of a hair.']
+    ['How small can they go?','LIGO’s own figure is one ten-thousandth of the width of a proton. That’s like noticing the distance to the nearest star change by the width of a hair.']
   ],
   art(g,w,h){const m=Math.min(w,h),x=w*.44,y=h*.64,R=m*.27;engrave(g,w,h,{gap:h/19,weight:1.3,holes:[{x,y,r:R*.8}],push:.9});disc(g,x,y,R*1.12,'#ffd84a');disc(g,x,y,R);disc(g,w*.84,y,m*.055,'#ffd84a');disc(g,w*.84,y,m*.012,RED)}
 });
@@ -184,7 +184,7 @@ chapter({
   ],
   how:[
     ['gain ≈ 4 / T','T is the share of light the first mirror lets through. LIGO’s lets in about 1.4%, so each arm counts for about 280 passes, over 1,100 km. Another mirror near the laser sends unused light back in as well.',1],
-    ['Which is better, long or quick?','Trapping light longer makes slow waves clearer and fast waves blurrier. You cannot have both with two mirrors. LIGO adds one more at the exit, which pulls the signal out early and leaves the light inside. That one is left out here.'],
+    ['Which is better, long or quick?','Trapping light longer makes slow waves clearer and fast waves blurrier. You can’t have both with two mirrors. LIGO adds one more at the exit, which pulls the signal out early and leaves the light inside. That one is left out here.'],
     ['Mirrors like no other','They swallow about one photon in 3.3 million. During the fourth run the arms held 280 to 370 kW of light. That pushes on a mirror about as hard as the weight of a paperclip, and the mirror weighs 40 kg.']
   ],
   art(g,w,h){const a=w*.2,b=w*.82,y0=h*.42,n=8,d=h*.45/n;for(let i=0;i<n;i++){beam(g,a,y0+i*d,b,y0+(i+.5)*d,h*.012,1-i*.09);beam(g,b,y0+(i+.5)*d,a,y0+(i+1)*d,h*.012,1-i*.09)}beam(g,0,y0,a,y0,h*.03);slab(g,a,h*.65,w*.045,h*.54);slab(g,a,h*.65,w*.02,h*.51,'#fff');slab(g,b+w*.02,h*.65,w*.07,h*.54)}
@@ -198,7 +198,7 @@ const NEED=3.5e-24;
 const BLOBS=Array.from({length:900},(_,i)=>{const r=s=>{const x=Math.sin(i*s)*43758.5453;return x-Math.floor(x)};return[r(12.9898),r(78.233),r(39.425)*2-1,r(93.9898)*2-1]});
 chapter({
   id:'air',part:2,name:'Nothing',ground:'#ffffff',ask:'Does air bend the laser beam?',
-  lead:'Yes, a little, and that is ruinous. Air slows light down and jiggles it about. So before you can measure a wave, you have to pump out 4 km of pipe until almost nothing is left.',
+  lead:'Yes, a little, and that’s ruinous. Air slows light down and jiggles it about. So before you can measure a wave, you have to pump out 4 km of pipe until almost nothing is left.',
   alt:'A laser beam wobbling through gas in a pipe',stripAlt:'Noise from the gas against pressure',
   picks:Object.entries(GAS).map(([i,q])=>[i,q[0]]),
   sliders:{p:{label:'Pressure in the pipe',min:-13,max:0,step:.02,val:-1.5,fmt:v=>v>-.01?'normal air pressure':v>-3?sig(100*10**v,2)+'% of normal':big(10**v)+' of normal'}},
@@ -221,9 +221,9 @@ chapter({
     ['Find how much hydrogen it takes to drown out a gravitational wave',k=>k.pick==='h2'&&Math.abs(Math.log10(k.m.r))<.05]
   ],
   how:[
-    ['n − 1 = 0.00027','That is how much air slows light down. It sounds like nothing, but over 4 km it adds up to about 1.1 metres. LIGO needs the light’s path to stay steady to a billionth of a billionth of a metre.',1],
-    ['This is refraction','When light goes from thin air to thick air it changes speed and bends. It is why stars twinkle and hot roads shimmer. In a pipe full of air the beam would wander and shimmer all the way down. A vacuum is the only cure.'],
-    ['Emptying the pipes','LIGO’s two arms hold 10,000 cubic metres. Pumping them down took 40 days, with the steel baked at 150 to 170°C for a month to drive out gas stuck to the walls. It was done once, in 1998, and they have been kept empty since. What is left is mostly hydrogen leaking out of the steel itself.'],
+    ['n − 1 = 0.00027','That’s how much air slows light down. It sounds like nothing, but over 4 km it adds up to about 1.1 metres. LIGO needs the light’s path to stay steady to a billionth of a billionth of a metre.',1],
+    ['This is refraction','When light goes from thin air to thick air it changes speed and bends. It’s why stars twinkle and hot roads shimmer. In a pipe full of air the beam would wander and shimmer all the way down. A vacuum is the only cure.'],
+    ['Emptying the pipes','LIGO’s two arms hold 10,000 cubic metres. Pumping them down took 40 days, with the steel baked at 150 to 170°C for a month to drive out gas stuck to the walls. It was done once, in 1998, and they have been kept empty since. What’s left is mostly hydrogen leaking out of the steel itself.'],
     ['Longer than flat','Over 4 km the ground curves away by about a metre. Light goes straight, so the builders had to level the pipes against the curve of the Earth. The noise here comes from the standard formula for stray gas crossing a beam. The wobble is drawn for show.']
   ],
   art(g,w,h){const y0=h*.4,y1=h*.86;g.fillStyle=INK;g.fillRect(0,y0-h*.05,w,h*.05);g.fillRect(0,y1,w,h*.05);for(let i=0;i<150;i++){const b=BLOBS[i];if(b[0]>.12+.88*(i/170))continue;disc(g,b[0]*w,y0+h*.03+b[1]*(y1-y0-h*.06),h*.011)}g.strokeStyle='#fff';g.lineWidth=h*.07;const c=(y0+y1)/2,p=()=>{g.beginPath();for(let x=0;x<=w;x+=3){const q=(1-x/w)**2;g.lineTo(x,c+h*.05*q*(Math.sin(x/w*22)+.6*Math.sin(x/w*51)))}g.stroke()};p();g.strokeStyle=RED;g.lineWidth=h*.032;p()}

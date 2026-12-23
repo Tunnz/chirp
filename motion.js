@@ -25,7 +25,7 @@ function newton(r0,v,deg){
 }
 chapter({
   id:'orbits',name:'Orbits',ground:'#7ecbf0',ask:'Can you circle a black hole without falling in?',
-  lead:'Holes do not suck things in. You can orbit one for ever, if you are careful. Pull an arrow out from the planet to throw it.',
+  lead:'Holes don’t suck things in. You can orbit one for ever, if you’re careful. Pull an arrow out from the planet to throw it.',
   alt:'A path looping around a black hole, seen from above',stripAlt:'The energy hill the planet has to climb',
   picks:[['planet','Throw a planet'],['light','Shine a light']],
   sliders:{
@@ -76,11 +76,12 @@ chapter({
   },
   say(k){
     const g=k.m.g,light=k.pick==='light';
-    if(light)return g.end==='fell'?'Aimed too close. The light went in and is not coming back.':`The light is bent by ${Math.max(0,(g.sweep-(Math.PI-(180-k.s.aL)*Math.PI/180))*180/Math.PI).toFixed(0)}° and escapes. Aim a little closer and it will swing round further.`;
-    if(g.end==='fell')return'It fell in. Not enough sideways speed: the red line on the chart passes over the top of the hill, and there is nothing to stop it.';
+    if(light)return g.end==='fell'?'Aimed too close. The light went in and isn’t coming back.':`The light is bent by ${Math.max(0,(g.sweep-(Math.PI-(180-k.s.aL)*Math.PI/180))*180/Math.PI).toFixed(0)}° and escapes. Aim a little closer and it will swing round further.`;
+    if(g.end==='fell')return'It fell in. Not enough sideways speed: the red line on the chart passes over the top of the hill, and there’s nothing to stop it.';
+    if(g.end==='far'&&g.E<.99999)return'Almost fast enough to escape, but not quite. It’ll drift a very long way out, turn round and come back.';
     if(g.end==='left'||g.end==='far')return'Too fast. It escapes and never comes back.';
     if(g.hi/g.lo<1.06)return'A near-perfect circle. You could stay here for ever.';
-    return`Newton’s orbit (white) closes on itself. Einstein’s does not: each loop swings the whole orbit round by ${g.turn.toFixed(0)}°, which draws a flower.`;
+    return`Newton’s orbit (white) closes on itself. Einstein’s doesn’t: each loop swings the whole orbit round by ${g.turn.toFixed(0)}°, which draws a flower.`;
   },
   goals:[
     ['Put the planet on a near-perfect circle',k=>k.pick==='planet'&&k.m.g.end==='orbit'&&k.m.g.hi/k.m.g.lo<1.05],
@@ -89,7 +90,7 @@ chapter({
   ],
   how:[
     ['V = (1 − r<sub>s</sub>/r)(1 + L<sup>2</sup>/r<sup>2</sup>)','Newton’s hill goes up for ever as you get close, so sideways speed always saves you. Einstein’s hill has a top. Carry too much energy over it and you fall in, however fast you circle.',1],
-    ['Three circles to know','The edge of the hole is at 1 radius. At 1.5 radii light itself can circle, though never for long. At 3 radii is the last orbit that is stable. Gas spirals down to there, then drops.'],
+    ['Three circles to know','The edge of the hole is at 1 radius. At 1.5 radii light itself can circle, though never for long. At 3 radii is the last orbit that’s stable. Gas spirals down to there, then drops.'],
     ['We can watch this happen','The star S2 loops round the black hole in the middle of our galaxy every 16 years. In 2018 it swept past at about 7,700 km/s. Its orbit turns by about 12 arcminutes each time, just as Einstein says. Mercury does it too, by 43 arcseconds a century.']
   ],
   art(g,w,h){const x=w/2,y=h*.58,R=Math.min(w,h)*.3;engrave(g,w,h,{gap:h/19,weight:1.2,holes:[{x,y,r:R*.3}]});disc(g,x,y,R*1.12,'#7ecbf0');g.strokeStyle=INK;g.lineWidth=Math.max(1.6,R*.035);g.beginPath();for(let a=0;a<TAU*7;a+=.03){const r=R*.62/(1+.55*Math.cos(a*.715));g.lineTo(x+r*.72*Math.cos(a),y+r*.72*Math.sin(a))}g.stroke();disc(g,x,y,R*.16);disc(g,x+R*.72*.62/(1-.55*.2),y-R*.5,R*.09,'#e2331d')}
@@ -165,6 +166,7 @@ chapter({
     const a=k.s.a;
     if(k.pick==='shadow')return a<.3?'A slow hole casts a round shadow, whichever way you look at it.':'Light moving with the spin can skim closer without being caught, so one side of the shadow is pushed in. From the side it turns into a D.';
     if(a<.02)return'No spin, no drag. The white dust hangs still and the stone falls the way you threw it.';
+    if(k.s.L<-.1&&a<.3)return'You threw the stone against the spin. This hole turns slowly, so space only drags the stone round at the very edge. Give it more spin.';
     if(k.s.L<-.1)return'You threw the stone against the spin, but near the hole space turns so fast that the stone is swung round and carried the other way.';
     return`The white dust has no push of its own. It moves because space moves. Inside the dotted circle, nothing can stand still. Falling gas can turn ${(kerr.yield(a)*100).toFixed(0)}% of its mass into energy here. Nuclear fusion manages 0.7%.`;
   },
@@ -174,9 +176,9 @@ chapter({
     ['Squash the shadow into a D',k=>k.pick==='shadow'&&k.s.a>=.95&&k.s.see>=75]
   ],
   how:[
-    ['r<sub>+</sub> = (GM/c<sup>2</sup>) (1 + √(1 − a<sup>2</sup>))','Spin shrinks the edge. At full spin it is half as wide as a still hole of the same mass. Roy Kerr found the exact answer in 1963, 48 years after Einstein wrote down the equations.',1],
-    ['The ergosphere','Inside the dotted circle you can still escape, but you cannot stay put. Roger Penrose showed that you can even steal energy here: drop something in the right way and come out faster than you went in, while the hole slows down.'],
-    ['Why it matters','A spinning hole lets gas circle much closer before it drops, so far more of its mass turns into light. That is why some of the brightest things in the universe are black holes having dinner.']
+    ['r<sub>+</sub> = (GM/c<sup>2</sup>) (1 + √(1 − a<sup>2</sup>))','Spin shrinks the edge. At full spin it’s half as wide as a still hole of the same mass. Roy Kerr found the exact answer in 1963, 48 years after Einstein wrote down the equations.',1],
+    ['The ergosphere','Inside the dotted circle you can still escape, but you can’t stay put. Roger Penrose showed that you can even steal energy here: drop something in the right way and come out faster than you went in, while the hole slows down.'],
+    ['Why it matters','A spinning hole lets gas circle much closer before it drops, so far more of its mass turns into light. That’s why some of the brightest things in the universe are black holes having dinner.']
   ],
   art(g,w,h){const x=w/2,y=h*.58,R=Math.min(w,h)*.13;g.strokeStyle=INK;for(let i=0;i<64;i++){g.lineWidth=Math.max(1.2,R*.07);g.beginPath();for(let r=1;r<9;r*=1.06){const p=i/64*TAU+3.2/(r*r*.6+.6);g.lineTo(x+r*R*Math.cos(p),y-r*R*Math.sin(p))}g.stroke()}disc(g,x,y,R*1.22,'#bda9f5');disc(g,x,y,R)}
 });

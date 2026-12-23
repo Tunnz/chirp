@@ -22,16 +22,15 @@ function big(x,n=2){
   return sig(x,a>=1000?Math.max(n,3):n);
 }
 const sunsOf=x=>{const s=big(x);return s+(s==='1'?' sun':' suns')};
-const pickUnit=(x,list)=>{for(const[v,w]of list)if(x>=v)return big(x/v)+' '+w;const[v,w]=list[list.length-1];return big(x/v)+' '+w};
+const unit=(n,w)=>n+' '+(n==='1'&&w.length>2?w.replace(/s$/,''):w);
+const pickUnit=(x,list)=>{for(const[v,w]of list)if(x*1.005>=v)return unit(big(x/v),w);const[v,w]=list[list.length-1];return unit(big(x/v),w)};
 const time=s=>s===0?'0 s':pickUnit(s,[[YEAR,'years'],[86400,'days'],[3600,'hours'],[60,'minutes'],[1,'s'],[1e-3,'ms'],[1e-6,'µs'],[1e-9,'ns']]);
+/* a planet's year: whole days while it is short, so ours reads 365 days */
+const yearOf=y=>y*365.25>=99.5&&y<1.95?Math.round(y*365.25)+' days':time(y*YEAR);
 const len=m=>pickUnit(m,[[LY,'light-years'],[1e3,'km'],[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-12,'pm'],[1e-15,'fm']]);
 
-/* ---------- colours that follow the theme ---------- */
-const col={},probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
-function colours(){for(const k of['text','soft','rule','red','paper']){probe.style.color=`var(--${k})`;col[k]=getComputedStyle(probe).color}}
-new MutationObserver(colours).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colours);
-colours();
+/* ---------- graph colours: the same as in style.css, but fixed here so no browser setting can turn a graph dark on dark ---------- */
+const col={text:'#f6f1e4',soft:'#c0baae',rule:'#474643',red:'#ff6247',paper:'#262625'};
 
 /* ---------- drawing ---------- */
 const FACE='Marks,"Zen Kaku Gothic New",sans-serif', LOUD='"Dela Gothic One",sans-serif';
@@ -105,7 +104,7 @@ function shader(cv,src,names){
 function noGL(cv,ground){const{g,w,h}=fit(cv);g.fillStyle=ground;g.fillRect(0,0,w,h);word(g,'This one needs WebGL, which this browser has switched off.',w/2,h/2,{align:'center'})}
 
 /* ---------- page parts ---------- */
-const howHTML=c=>`<footer><h2>${c.howTitle||'How it works'}</h2><section>${c.how.map(([e,t,m])=>`<div><p class="eq${m?' math':''}">${e}</p>${t.split('|').map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</section></footer>`;
+const howHTML=c=>`<footer>${easyHTML(c)}${deepHTML(`<section>${c.how.map(([e,t,m])=>`<div><p class="eq${m?' math':''}">${e}</p>${t.split('|').map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</section>`,!!c.howTitle,c.howTitle)}</footer>`;
 const doneOf=id=>store.done[id]||[];
 
 /* ---------- run a chapter ---------- */
@@ -118,7 +117,7 @@ function run(c,root){
   <main>${c.picks?`<div id="levels">${c.picks.map(([i,n])=>`<button data-i="${i}">${n}</button>`).join('')}${c.extra||''}</div>`:''}
   <div id="row">${(c.buttons||[]).map(([n],i)=>`<button class="${i?'quiet':''}" data-b="${i}">${n}</button>`).join('')}<p id="say" aria-live="polite"></p></div>
   <div id="sliders"${sl.length>4?' class="many"':''}></div>
-  <div id="goals"><h2>Challenges</h2><ul>${c.goals.map(q=>`<li>${q[0]}</li>`).join('')}</ul></div></main></div></div>${howHTML(c)}`;
+  <div id="goals"><h2>Challenges</h2><ul>${c.goals.map((q,i)=>{const t=q[2]||PLAIN[c.id]?.hints?.[i];return`<li>${q[0]}${t?` <button class="hint" type="button" aria-expanded="false">Hint</button><em hidden>${t}</em>`:''}</li>`}).join('')}</ul></div></main></div></div>${howHTML(c)}`;
   const cv=$('space'),ch=$('chart');k.cv=cv;k.ch=ch;
   const paint=n=>{const d=c.sliders[n],e=$('s-'+n);if(!e)return;const s=d.fmt(k.s[n],k);e.value=k.s[n];$('v-'+n).textContent=s;e.setAttribute('aria-valuetext',s);if(d.hole)e.style.setProperty('--s',(12+30*(k.s[n]-d.min)/(d.max-d.min))+'px')};
   k.set=(n,x)=>{const d=c.sliders[n];k.s[n]=clamp(Math.round((x-d.min)/d.step)*d.step+d.min,d.min,d.max);saved[n]=k.s[n];sl.forEach(([m])=>paint(m));k.touched=true;c.change?.(k,n);keep()};
@@ -133,6 +132,7 @@ function run(c,root){
   const marks=()=>root.querySelectorAll('#goals li').forEach((e,i)=>e.classList.toggle('won',doneOf(c.id).includes(i)));
   c.start?.(k);build();marks();
   root.querySelector('#levels')?.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)k.choose(b.dataset.i)});
+  root.querySelectorAll('.hint').forEach(b=>b.addEventListener('click',()=>{const e=b.nextElementSibling;e.hidden=!e.hidden;b.setAttribute('aria-expanded',!e.hidden)}));
   root.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{k.touched=true;c.buttons[b.dataset.b][1](k)}));
   if(c.drag){
     let on=false;cv.style.cursor='grab';cv.style.touchAction='none';const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
@@ -143,7 +143,7 @@ function run(c,root){
   let alive=true,last=performance.now(),tick=0;
   const frame=now=>{
     if(!alive)return;
-    k.dt=Math.min(.05,(now-last)/1000);last=now;if(!CALM||k.moving)k.t+=k.dt;
+    k.dt=clamp((now-last)/1000,0,.05);last=now;if(!CALM||k.moving)k.t+=k.dt;
     const e=1-Math.exp(-k.dt*11);for(const n in k.s)k.v[n]+=(k.s[n]-k.v[n])*e;
     c.draw(k);if(c.strip)c.strip(k);
     if(tick++%6===0){

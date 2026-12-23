@@ -74,8 +74,7 @@ const WAVES_HTML=`<div id="stage">
 </main>
 </div>
 
-<footer>
-  <h2>How it works</h2>
+<footer>@easy<details class="deep"><summary>Go deeper</summary>
   <section>
     <div>
       <p class="eq math">P = (32/5) Gμ<sup>2</sup>L<sup>4</sup>Ω<sup>6</sup> / c<sup>5</sup></p>
@@ -86,16 +85,16 @@ const WAVES_HTML=`<div id="stage">
       <p>The pitch depends on the masses only through one number, the chirp mass M<sub>c</sub> = (μ<sup>3</sup>M<sup>2</sup>)<sup>1/5</sup>. So 30 + 30 suns and 45 + 21 suns sound nearly the same until the very end, when the total mass sets the final note.</p>
     </div>
     <div>
-      <p class="eq">What is real, what is drawn</p>
+      <p class="eq">What’s real, what is drawn</p>
       <p>The spiral is the olympiad’s Newtonian orbit plus wave losses. The last few milliseconds use standard fits to full relativity simulations. No spin, no cosmic redshift.</p>
       <p>Holes and orbit are to scale. The ripples are packed 8 times tighter than in reality so you can see them, and their height and the bending of the lines are for looks.</p>
-      <p>Signals to match are computed from LIGO’s published masses and distances, with made-up noise on top. They are not the raw recordings. Wave heights assume a detector lined up perfectly with the source.</p>
+      <p>Signals to match are computed from LIGO’s published masses and distances, with made-up noise on top. They aren’t the raw recordings. Wave heights assume a detector lined up perfectly with the source.</p>
       <p><a href="https://ipho.physics.bme.hu/pdfs/ipho_probs/2018/T1_solution.pdf">Official IPhO 2018 solution (PDF)</a></p>
     </div>
-  </section>
+  </section></details>
 </footer>`;
 function wavesPage(c,root){
-root.innerHTML=WAVES_HTML;
+root.innerHTML=WAVES_HTML.replace('@easy',easyHTML(c));
 
 /* ---------- sliders ---------- */
 const suns=v=>v.toFixed(v%1?1:0)+' suns', ms=v=>v.toFixed(1)+' ms';
@@ -153,7 +152,7 @@ function changed(){
     $('next').hidden=!won||S.won.length===SIGNALS.length;
   }else{
     const p=S.exam,o=olympiad(p.ab/1e3,p.cd/1e3,p.sep/1e3);
-    s='Problem 1 gives you four points on LIGO’s trace. Two half-waves are enough to weigh the black holes, assuming they are equal. The sliders start at the exam’s values, and the curve is the wave your numbers imply.';
+    s='Problem 1 gives you four points on LIGO’s trace. Two half-waves are enough to weigh the black holes, assuming they’re equal. The sliders start at the exam’s values, and the curve is the wave your numbers imply.';
     $('exam').innerHTML=[['B.5 Pitch, early to late',`${o.f1.toFixed(0)} → ${o.f2.toFixed(0)} Hz`],['B.5 Chirp mass',o.mc.toFixed(0)+' suns'],['B.5 Total mass',o.M.toFixed(0)+' suns'],['B.6 Gap at C–D',Math.round(o.L/10)*10+' km'],['B.6 Speed at C–D',(o.v*100).toFixed(0)+'% of light']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
   }
   if($('say').textContent!==s)$('say').textContent=s;
@@ -295,7 +294,7 @@ let last=performance.now(),tick=0;
 let alive=true;
 function frame(now){
   if(!alive)return;
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const dt=clamp((now-last)/1000,0,.05);last=now;
   const g=goal(),e=1-Math.exp(-dt*11),oldLead=cur.lead;
   for(const k in cur)cur[k]+=(g[k]-cur[k])*e;
   if(t<0&&Math.abs(cur.lead-oldLead)>1e-6)t*=cur.lead/oldLead;       // keep our place while the window stretches
@@ -329,7 +328,7 @@ $('hear').addEventListener('click',()=>{
     const g=goal(),b=binary(g.m1,g.m2,440),lead=Math.max(g.lead,.6),n=Math.ceil((lead+.25)*ac.sampleRate),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
     for(let i=0;i<n;i++){const x=i/ac.sampleRate,q=b.at(x-lead);d[i]=.75*q.a/.27*Math.sin(3*q.ph)*Math.min(1,x/.08)*Math.min(1,(n-i)/2000)}
     src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start();
-  }catch(e){$('say').textContent='This browser would not play the sound.'}
+  }catch(e){$('say').textContent='This browser wouldn’t play the sound.'}
 });
 
 /* ---------- buttons ---------- */

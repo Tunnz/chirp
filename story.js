@@ -4,10 +4,10 @@ const PAST=[
   [1915,'Einstein’s gravity','Einstein finishes general relativity. Mass bends space and time, and that bend is gravity.'],
   [1916,'The first exact answer','Karl Schwarzschild solves the equations for a single round mass while serving in the German army in the First World War. His answer contains an edge at r = 2GM/c². He dies that May.'],
   [1919,'Bent starlight','Eddington’s eclipse photographs show stars shifted around the Sun by about the amount Einstein predicted. Einstein becomes famous overnight.'],
-  [1930,'Too heavy to hold','On a boat from India to England, 19-year-old Subrahmanyan Chandrasekhar calculates that a white dwarf above about 1.4 suns cannot hold itself up.'],
+  [1930,'Too heavy to hold','On a boat from India to England, 19-year-old Subrahmanyan Chandrasekhar calculates that a white dwarf above about 1.4 suns can’t hold itself up.'],
   [1939,'Collapse','Robert Oppenheimer and Hartland Snyder show that a heavy star, once it starts to fall in, would cut itself off from the rest of the universe.'],
   [1963,'Spin','Roy Kerr, from New Zealand, finds the exact solution for a spinning black hole. Real ones all seem to follow it.'],
-  [1965,'No way out','Roger Penrose proves that once an edge has formed, a singularity has to follow. It does not matter how lumpy the star was.'],
+  [1965,'No way out','Roger Penrose proves that once an edge has formed, a singularity has to follow. It doesn’t matter how lumpy the star was.'],
   [1971,'Cygnus X-1','A strong X-ray source turns out to be a blue star circling something heavy and invisible. Stephen Hawking bets against it being a black hole, and later pays up.'],
   [1974,'Black holes glow','Hawking adds quantum physics and finds that black holes leak heat, and will one day disappear.'],
   [1979,'The first picture','Jean-Pierre Luminet computes how a hole with a glowing disk would look, and draws it by hand in ink dots.'],
@@ -15,7 +15,7 @@ const PAST=[
   [2015,'The first chirp','On 14 September LIGO feels two black holes merge over a billion light-years away. This is GW150914, the one in the olympiad problem.'],
   [2019,'A photograph','The Event Horizon Telescope, eight observatories working as one, shows the shadow of M87*.'],
   [2020,'A Nobel Prize','Penrose, Genzel and Ghez share the physics prize for black holes.'],
-  [2022,'Our own giant','The Event Horizon Telescope releases a picture of Sagittarius A*. It took longer because gas goes round it in minutes, so it would not hold still.'],
+  [2022,'Our own giant','The Event Horizon Telescope releases a picture of Sagittarius A*. It took longer because gas goes round it in minutes, so it wouldn’t hold still.'],
   [2025,'Hawking was right','The clearest signal so far, GW250114, shows two holes merging into one with a larger surface than both together. Hawking predicted that in 1971. The same year brings GW231123, which left a hole of about 225 suns.'],
   [2026,'490 and counting','In December the LIGO, Virgo and KAGRA detectors add 100 more signals to their list, for a total of 490 since 2015.']
 ];
@@ -45,19 +45,19 @@ chapter({
 const QUIZ=[
   ['How wide would the Earth be as a black hole?',-4,5,17.74e-3,v=>len(v),'1.8 cm. About as wide as a marble.'],
   ['How many times heavier than the Sun is the black hole in the middle of our galaxy?',0,11,4.3e6,v=>sunsOf(v),'4.3 million suns, measured by watching stars circle it.'],
-  ['How far away is the nearest black hole we know of?',0,9,1560,v=>big(v)+' light-years','1,560 light-years. It is called Gaia BH1. There are surely nearer ones we have not found.'],
+  ['How far away is the nearest black hole we know of?',0,9,1560,v=>big(v)+' light-years','1,560 light-years. It’s called Gaia BH1. There are surely nearer ones we haven’t found.'],
   ['How many black hole and neutron star mergers had been caught by the end of 2026?',0,5,490,v=>big(v,3),'490, and more than two thirds of them were announced in the last two years.'],
   ['The first signal ever caught stretched LIGO’s arms by a tiny part of a proton’s width. One part in how many?',0,9,420,v=>'1 in '+big(v),'About 1 in 400. Its arms are 4 km long and changed by 4 billion-billionths of a metre.'],
   ['How fast does the star S2 go as it passes our galaxy’s black hole?',0,5.4768,7700,v=>big(v,3)+' km/s','About 7,700 km/s, or 2.6% of the speed of light. Osaka to Tokyo in a twentieth of a second.'],
   ['How much mass did the first collision turn into gravitational waves?',-4,2,3.1,v=>sunsOf(v),'About 3 suns, gone in a fifth of a second.'],
   ['You cross the edge of the giant M87*, falling freely. How long until you hit the centre?',-3,9,42700,v=>time(v),'About 12 hours. In a hole of 10 suns it would take 66 millionths of a second.'],
   ['How hot is a black hole of one sun?',-12,9,6.17e-8,v=>big(v)+' K','62 billionths of a degree above absolute zero. Far colder than empty space.'],
-  ['How heavy is TON 618, one of the biggest known?',0,13,4.07e10,v=>sunsOf(v),'About 41 billion suns. That is more than all the stars in some galaxies.']
+  ['How heavy is TON 618, one of the biggest known?',0,13,4.07e10,v=>sunsOf(v),'About 41 billion suns. That’s more than all the stars in some galaxies.']
 ];
 const points=(a,b)=>{const d=Math.abs(Math.log10(a/b));return d<.06?100:Math.round(100*Math.max(0,1-(d-.06)/3))};
 chapter({
   id:'guess',name:'Guess',ground:'#ffb8cc',ask:'How good is your gut?',
-  lead:'Ten questions, one slider. Get within a factor of ten and you are doing well. Nobody knows these off the top of their head.',
+  lead:'Ten questions, one slider. Get within a factor of ten and you’re doing well. Nobody knows these off the top of their head.',
   alt:'Your guess and the right answer on a long scale',howTitle:'Good to know',
   sliders:{g:{label:'Your guess',min:0,max:1,step:.001,val:.5,fmt:(v,k)=>k.m.fmt?k.m.fmt(v):''}},
   buttons:[['Lock it in',k=>k.m.go(k)]],
@@ -88,9 +88,9 @@ chapter({
   say:k=>k.m.over?(k.m.score>=700?'Excellent. You could teach this.':k.m.score>=400?'Not bad at all. The other posters have most of the answers.':'Black holes are hard to guess. Play with the other posters and come back.'):k.m.shown?QUIZ[k.m.i][5]:'Each tick is ten times bigger than the one before.',
   goals:[['Score 700 or more',()=>store.best>=700]],
   how:[
-    ['Black holes are not vacuum cleaners','From a distance they pull exactly like any star of the same mass. You have to get within a few widths before anything odd happens.'],
-    ['They are not holes','Or balls. The edge is not made of anything. It is just the place where going back out would mean going faster than light.'],
-    ['What we still do not know','What is really at the centre. What happens to the information that falls in. How the giants grew so big so early. If you are choosing something to study, there is room.']
+    ['Black holes aren’t vacuum cleaners','From a distance they pull exactly like any star of the same mass. You have to get within a few widths before anything odd happens.'],
+    ['They aren’t holes','Or balls. The edge isn’t made of anything. It’s just the place where going back out would mean going faster than light.'],
+    ['What we still don’t know','What’s really at the centre. What happens to the information that falls in. How the giants grew so big so early. If you’re choosing something to study, there’s room.']
   ],
   art(g,w,h){word(g,'?',w/2,h*.62,{size:Math.min(w,h)*.78,face:LOUD,weight:400,align:'center'})}
 });

@@ -112,7 +112,7 @@ o=vec4(mix(GR,INK,ink),1.);}`,['s','E','pal','view','tex']);
   how:[
     ['θ<sub>E</sub> = √( 4GM/c<sup>2</sup> · D<sub>LS</sub> / (D<sub>L</sub> D<sub>S</sub>) )','This is the radius of the ring. More mass makes it bigger. So does moving the lens closer to you. Turn it around and you can weigh a galaxy, dark matter included, just by measuring a circle.',1],
     ['It has really been seen','In 1919 Arthur Eddington’s teams photographed stars beside the eclipsed Sun. The light was bent by about 1.75″, as Einstein predicted. In 2025 the Euclid telescope showed a complete ring, 2.5″ in radius, around the galaxy NGC 6505.|Lensing also found a lone black hole. OGLE-2011-BLG-0462 has no partner star and gives off nothing. It gave itself away in 2011 by brightening a star behind it.'],
-    ['What is simplified','The lens is squeezed to a point and the galaxy behind is 5 billion light-years away in flat space, with no cosmic expansion. A real galaxy is spread out, so its middle image is different. The brightness curve is for a round blob, not for the cat.']
+    ['What’s simplified','The lens is squeezed to a point and the galaxy behind is 5 billion light-years away in flat space, with no cosmic expansion. A real galaxy is spread out, so its middle image is different. The brightness curve is for a round blob, not for the cat.']
   ],
   art(g,w,h,t){const x=w*.5,y=h*.56,R=Math.min(w,h)*.27;engrave(g,w,h,{gap:h/19,weight:1.6,holes:[{x,y,r:R*.7}]});ring(g,x,y,R,R*.42,'#6f9bff');ring(g,x,y,R,R*.24);disc(g,x+R*1.02,y-R*.1,R*.2);disc(g,x-R*.98,y+R*.16,R*.17);hole(g,x,y,R*.2,'#6f9bff')}
 });
@@ -141,7 +141,7 @@ function lightTable(){
   return out;
 }
 chapter({
-  id:'look',name:'What it looks like',ground:'#f3efe6',ask:'If it is black, what do you see?',
+  id:'look',name:'What it looks like',ground:'#f3efe6',ask:'If it’s black, what do you see?',
   lead:'Gas spiralling in glows hot. The hole bends that light around itself, so you see the back of the disk above and below it at the same time. Drag to tilt.',
   alt:'A black hole with a glowing disk, the far side of the disk bent up over the top',
   picks:[['real','Real light'],['film','Film version']],
@@ -201,9 +201,9 @@ void main(){
     k.m.view=base/(1+v.zoom*4);
   },
   say(k){
-    if(k.pick==='film')return'Both sides equally bright. The makers of Interstellar toned down this effect on purpose, because a lopsided disk looked confusing. Nature does not.';
-    if(k.s.tilt<12)return'From straight above there is no up or down to bend, so you just get rings. The thin inner circle is light that went round the back first.';
-    return'The left side is brighter because the gas there is rushing at you at up to half the speed of light. The right side is running away, so it fades.';
+    if(k.pick==='film')return'Both sides equally bright. The makers of Interstellar toned down this effect on purpose, because a lopsided disk looked confusing. Nature doesn’t.';
+    if(k.s.tilt<12)return'From straight above there’s no up or down to bend, so you just get rings. The thin inner circle is light that went round the back first.';
+    return'The left side is brighter because the gas there’s rushing at you at up to half the speed of light. The right side is running away, so it fades.';
   },
   goals:[
     ['Look down from straight above',k=>k.s.tilt<3&&k.v.tilt<4],
@@ -211,9 +211,9 @@ void main(){
     ['Zoom in until you can see the thin ring hugging the shadow',k=>k.s.zoom>=.9&&k.v.zoom>.85]
   ],
   how:[
-    ['b = √27 · GM/c<sup>2</sup>','Any light that aims closer than this gets swallowed. That is why the dark patch looks 2.6 times wider than the hole itself. You are seeing the hole’s shadow, not its surface.',1],
+    ['b = √27 · GM/c<sup>2</sup>','Any light that aims closer than this gets swallowed. That’s why the dark patch looks 2.6 times wider than the hole itself. You’re seeing the hole’s shadow, not its surface.',1],
     ['The first picture was drawn by hand','In 1979 Jean-Pierre Luminet computed this view on an early computer, then dotted it onto paper in ink. Forty years later the Event Horizon Telescope photographed the real thing: M87*, 6.5 billion suns, with a ring about 42 millionths of an arcsecond across.'],
-    ['What is real, what is drawn','The bending, the brightness and the Doppler glow are calculated for every pixel from Einstein’s equations, for a hole that does not spin and a thin flat disk. The streaks in the gas are decoration. They move at the right relative speeds, sped up.']
+    ['What’s real, what is drawn','The bending, the brightness and the Doppler glow are calculated for every pixel from Einstein’s equations, for a hole that doesn’t spin and a thin flat disk. The streaks in the gas are decoration. They move at the right relative speeds, sped up.']
   ],
   art(g,w,h){g.fillStyle=INK;g.fillRect(0,0,w,h);const x=w/2,y=h*.6,R=Math.min(w*.2,h*.27),P='#f3efe6';g.lineCap='round';
     for(let i=0;i<13;i++){const q=1.18+i*.085;g.strokeStyle=P;g.lineWidth=Math.max(.8,R*.055*(1.15-i*.075));g.beginPath();g.ellipse(x,y,R*q*1.02,R*q*(1-i*.012),0,Math.PI,TAU);g.stroke()}
