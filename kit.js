@@ -24,7 +24,7 @@ function big(x,n=2){
 const sunsOf=x=>{const s=big(x);return s+(s==='1'?' sun':' suns')};
 const pickUnit=(x,list)=>{for(const[v,w]of list)if(x>=v)return big(x/v)+' '+w;const[v,w]=list[list.length-1];return big(x/v)+' '+w};
 const time=s=>s===0?'0 s':pickUnit(s,[[YEAR,'years'],[86400,'days'],[3600,'hours'],[60,'minutes'],[1,'s'],[1e-3,'ms'],[1e-6,'µs'],[1e-9,'ns']]);
-const len=m=>pickUnit(m,[[LY,'light-years'],[1e3,'km'],[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-15,'fm']]);
+const len=m=>pickUnit(m,[[LY,'light-years'],[1e3,'km'],[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-12,'pm'],[1e-15,'fm']]);
 
 /* ---------- colours that follow the theme ---------- */
 const col={},probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
@@ -113,11 +113,11 @@ function run(c,root){
   const sl=Object.entries(c.sliders||{}),saved=store.v[c.id]||={};
   const k={c,s:{},v:{},t:0,dt:0,touched:false,ground:c.ground,m:{},pick:store.pick[c.id]||(c.picks&&c.picks[0][0])};
   for(const[n,d]of sl)k.s[n]=k.v[n]=clamp(saved[n]??d.val,d.min,d.max);
-  root.innerHTML=`<div id="toy"><div id="stage"${c.strip?'':' class="tall"'}><canvas id="space" role="img" aria-label="${c.alt}"></canvas>${c.live?`<dl class="tag${c.mid?' mid':''}" id="live"></dl>`:''}</div>
+  root.innerHTML=`<div id="toy"><div id="stage"${c.strip?'':' class="tall"'}><canvas id="space" role="img" aria-label="${c.alt}"></canvas>${c.live?`<dl class="tag${c.mid?' mid':c.spot?' '+c.spot:''}" id="live"></dl>`:''}</div>
   <div id="desk">${c.strip?`<div id="strip"><canvas id="chart" role="img" aria-label="${c.stripAlt}"></canvas></div>`:''}
   <main>${c.picks?`<div id="levels">${c.picks.map(([i,n])=>`<button data-i="${i}">${n}</button>`).join('')}${c.extra||''}</div>`:''}
   <div id="row">${(c.buttons||[]).map(([n],i)=>`<button class="${i?'quiet':''}" data-b="${i}">${n}</button>`).join('')}<p id="say" aria-live="polite"></p></div>
-  <div id="sliders"></div>
+  <div id="sliders"${sl.length>4?' class="many"':''}></div>
   <div id="goals"><h2>Challenges</h2><ul>${c.goals.map(q=>`<li>${q[0]}</li>`).join('')}</ul></div></main></div></div>${howHTML(c)}`;
   const cv=$('space'),ch=$('chart');k.cv=cv;k.ch=ch;
   const paint=n=>{const d=c.sliders[n],e=$('s-'+n);if(!e)return;const s=d.fmt(k.s[n],k);e.value=k.s[n];$('v-'+n).textContent=s;e.setAttribute('aria-valuetext',s);if(d.hole)e.style.setProperty('--s',(12+30*(k.s[n]-d.min)/(d.max-d.min))+'px')};
